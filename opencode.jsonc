@@ -1,0 +1,107 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "lsp": true,
+  "instructions": [
+    "AGENTS.md",
+    "rules/*.md"
+  ],
+  "provider": {
+    "github-copilot": {
+      "models": {
+        "sonnet": {
+          "id": "claude-sonnet-4.6",
+          "name": "Claude Sonnet 4.6"
+        },
+        "haiku": {
+          "id": "claude-haiku-4.5",
+          "name": "Claude Haiku 4.5"
+        },
+        "opus": {
+          "id": "claude-opus-4.6",
+          "name": "Claude Opus 4.6"
+        }
+      }
+    }
+  },
+  "plugin": [
+    "./plugins/rails-guardrails.ts"
+  ],
+  "command": {
+    "sdd:analyze": {
+      "template": "{file:./command-templates/sdd/analyze.md}",
+      "description": "Perform a non-destructive cross-artifact consistency and quality analysis across spec.md, plan.md, and tasks.md after task generation."
+    },
+    "sdd:checklist": {
+      "template": "{file:./command-templates/sdd/checklist.md}",
+      "description": "Generate a custom checklist for the current feature based on user requirements."
+    },
+    "sdd:clarify": {
+      "template": "{file:./command-templates/sdd/clarify.md}",
+      "description": "Identify underspecified areas in the current feature spec by asking up to 5 highly targeted clarification questions and encoding answers back into the spec."
+    },
+    "sdd:constitution": {
+      "template": "{file:./command-templates/sdd/constitution.md}",
+      "description": "Create or update the project constitution from interactive or provided principle inputs, ensuring all dependent templates stay in sync."
+    },
+    "sdd:implement-subagents": {
+      "template": "{file:./command-templates/sdd/implement-subagents.md}",
+      "description": "Execute the implementation plan by processing and executing all tasks defined in tasks.md"
+    },
+    "sdd:implement": {
+      "template": "{file:./command-templates/sdd/implement.md}",
+      "description": "Execute the implementation plan by processing and executing all tasks defined in tasks.md"
+    },
+    "sdd:plan": {
+      "template": "{file:./command-templates/sdd/plan.md}",
+      "description": "Execute the implementation planning workflow using the plan template to generate design artifacts."
+    },
+    "sdd:spec-review": {
+      "template": "{file:./command-templates/sdd/spec-review.md}",
+      "description": "Adversarial review of the feature spec from security, performance, edge-case, scalability, and regulatory perspectives to catch blind spots before planning."
+    },
+    "sdd:specify": {
+      "template": "{file:./command-templates/sdd/specify.md}",
+      "description": "Create or update the feature specification from a natural language feature description."
+    },
+    "sdd:tasks": {
+      "template": "{file:./command-templates/sdd/tasks.md}",
+      "description": "Generate an actionable, dependency-ordered tasks.md for the feature based on available design artifacts."
+    },
+    "sdd:validate": {
+      "template": "{file:./command-templates/sdd/validate.md}",
+      "description": "Validate that the codebase implements what the feature spec promises using a 4-layer hybrid analysis \u2014 no code annotations required."
+    },
+    "sdd-change:implement": {
+      "template": "{file:./command-templates/sdd-change/implement.md}",
+      "description": "Execute a small change by processing all tasks sequentially from tasks.md \u2014 no subagents, no hooks, no checklists."
+    },
+    "sdd-change:specify": {
+      "template": "{file:./command-templates/sdd-change/specify.md}",
+      "description": "Create a lightweight change specification for bug fixes and small features \u2014 skips the full SDD ceremony."
+    },
+    "sdd-change:tasks": {
+      "template": "{file:./command-templates/sdd-change/tasks.md}",
+      "description": "Generate a flat task list (3-8 tasks) for a small change based on the change spec."
+    },
+    "sentry:fix-error": {
+      "template": "{file:./command-templates/sentry/fix-error.md}",
+      "description": "Launch a background agent in an isolated worktree to fix a Sentry error"
+    },
+    "sentry:fix-status": {
+      "template": "{file:./command-templates/sentry/fix-status.md}",
+      "description": "List all active Sentry fix branches and their status"
+    },
+    "sentry:monitor": {
+      "template": "{file:./command-templates/sentry/monitor.md}",
+      "description": "Check for new Sentry production errors and propose fixes"
+    },
+    "sentry:report": {
+      "template": "{file:./command-templates/sentry/report.md}",
+      "description": "Generate a markdown summary of Sentry error status for standups, PRs, or sprint reviews"
+    },
+    "sentry:resolve": {
+      "template": "{file:./command-templates/sentry/resolve.md}",
+      "description": "Resolve, ignore, or reopen a Sentry issue after a fix is deployed"
+    }
+  }
+}
