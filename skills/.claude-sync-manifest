@@ -12,6 +12,7 @@ extraction-timing
 friction-review
 i18n-patterns
 mutation-testing
+testing-patterns
 performance-optimization
 postgres-patterns
 rails-architecture

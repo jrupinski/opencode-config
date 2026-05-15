@@ -1,7 +1,7 @@
 ---
 paths:
   - "app/**/*.rb"
-  - "spec/**/*.rb"
+  - "test/**/*.rb"
 ---
 
 # Anti-Patterns to Avoid

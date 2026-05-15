@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 
-# Collect RSpec test descriptions and metadata for spec validation.
+# Collect test descriptions and metadata for spec validation.
 #
-# This script runs RSpec in dry-run mode and extracts test descriptions,
-# file paths, and requirement metadata tags. Output is JSON for easy
+# This script scans Minitest files and extracts test descriptions,
+# file paths, and requirement metadata tags from inline comments. Output is JSON for easy
 # parsing by the sdd:validate command.
 #
 # Usage: ./collect-test-descriptions.sh [OPTIONS]
@@ -17,8 +17,8 @@
 #   JSON array of test descriptions with file paths and metadata.
 #
 # PREREQUISITES:
-#   - bundle exec rspec must be available
-#   - RSpec must be configured in the project
+#   - Ruby must be available
+#   - Test files should be under test/
 
 set -e
 
@@ -39,7 +39,7 @@ for arg in "$@"; do
             cat << 'EOF'
 Usage: collect-test-descriptions.sh [OPTIONS]
 
-Collect RSpec test descriptions and metadata for spec validation.
+Collect test descriptions and metadata for spec validation.
 
 OPTIONS:
   --json              Output in JSON format (default)
@@ -66,45 +66,69 @@ source "$SCRIPT_DIR/common.sh"
 REPO_ROOT=$(get_repo_root)
 cd "$REPO_ROOT"
 
-# Check if RSpec is available
-if ! bundle exec rspec --version >/dev/null 2>&1; then
-    echo '{"error":"RSpec not available. Run bundle install first.","tests":[]}' >&2
-    exit 1
+# Collect test files
+TEST_FILES=$(find test -type f -name "*_test.rb" 2>/dev/null || true)
+
+if [[ -z "$TEST_FILES" ]]; then
+  echo '{"tests":[],"count":0,"summary":"No test files found"}'
+  exit 0
 fi
 
-# Build rspec command
-RSPEC_CMD="bundle exec rspec --dry-run --format json"
+TMP_JSON=$(mktemp)
+{
+  echo '{"tests":['
+  first=true
+  while IFS= read -r file; do
+    [[ -z "$file" ]] && continue
+    line_no=0
+    pending_requirement=""
+    while IFS= read -r line; do
+      line_no=$((line_no + 1))
 
-if [[ -n "$REQUIREMENT_FILTER" ]]; then
-    RSPEC_CMD="$RSPEC_CMD --tag requirement:$REQUIREMENT_FILTER"
-fi
+      if [[ "$line" =~ ^[[:space:]]*#[[:space:]]*requirement:[[:space:]]*([A-Za-z0-9_-]+) ]]; then
+        pending_requirement="${BASH_REMATCH[1]}"
+        continue
+      fi
 
-# Run RSpec dry-run and capture output
-# --dry-run does not execute tests, only collects descriptions
-RSPEC_OUTPUT=$($RSPEC_CMD 2>/dev/null) || {
-    # RSpec may exit non-zero if no examples found with tag filter
-    if [[ -n "$REQUIREMENT_FILTER" ]]; then
-        echo '{"requirement":"'"$REQUIREMENT_FILTER"'","tests":[],"count":0}'
-        exit 0
-    fi
-    echo '{"error":"RSpec dry-run failed","tests":[]}' >&2
-    exit 1
-}
+      if [[ "$line" =~ test[[:space:]]+\"([^\"]+)\"[[:space:]]+do ]]; then
+        description="${BASH_REMATCH[1]}"
 
-# If jq is available, extract and reshape the output
+        if [[ -n "$REQUIREMENT_FILTER" && "$pending_requirement" != "$REQUIREMENT_FILTER" ]]; then
+          pending_requirement=""
+          continue
+        fi
+
+        if [[ "$first" == true ]]; then
+          first=false
+        else
+          echo ','
+        fi
+
+        esc_description=$(printf '%s' "$description" | sed 's/"/\\"/g')
+        esc_file=$(printf '%s' "$file" | sed 's/"/\\"/g')
+        test_id="${file}:${line_no}"
+        esc_test_id=$(printf '%s' "$test_id" | sed 's/"/\\"/g')
+
+        if [[ -n "$pending_requirement" ]]; then
+          printf '{"id":"%s","description":"%s","file_path":"%s","line_number":%d,"status":"unknown","requirement":"%s"}' \
+            "$esc_test_id" "$esc_description" "$esc_file" "$line_no" "$pending_requirement"
+        else
+          printf '{"id":"%s","description":"%s","file_path":"%s","line_number":%d,"status":"unknown"}' \
+            "$esc_test_id" "$esc_description" "$esc_file" "$line_no"
+        fi
+
+        pending_requirement=""
+      fi
+    done < "$file"
+  done <<< "$TEST_FILES"
+
+  echo ']}'
+} > "$TMP_JSON"
+
 if has_jq; then
-    echo "$RSPEC_OUTPUT" | jq '{
-        tests: [.examples[] | {
-            id: .id,
-            description: .full_description,
-            file_path: .file_path,
-            line_number: .line_number,
-            status: .status
-        }],
-        count: (.examples | length),
-        summary: .summary_line
-    }'
+  jq '{tests: .tests, count: (.tests | length), summary: "Collected test descriptions from Minitest files"}' "$TMP_JSON"
 else
-    # Fallback: output raw RSpec JSON
-    echo "$RSPEC_OUTPUT"
+  cat "$TMP_JSON"
 fi
+
+rm -f "$TMP_JSON"

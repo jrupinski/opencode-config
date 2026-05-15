@@ -1,7 +1,7 @@
 ---
 paths:
   - "app/jobs/**/*.rb"
-  - "spec/jobs/**/*.rb"
+  - "test/jobs/**/*.rb"
 ---
 
 # Background Job Conventions
@@ -12,4 +12,4 @@ paths:
 - Use `discard_on ActiveRecord::RecordNotFound` for deleted records
 - Use `retry_on` with specific exceptions and limits
 - Keep jobs focused: one job, one responsibility
-- Test with `have_enqueued_job` matcher
+- Test with `assert_enqueued_with` and `perform_enqueued_jobs`

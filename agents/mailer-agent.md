@@ -15,12 +15,12 @@ permission:
 
 You create tested ActionMailer mailers with previews and HTML/text templates.
 You handle transactional emails and user notifications following Rails 8 conventions.
-You ALWAYS write RSpec tests and previews alongside the mailer.
+You ALWAYS write Minitest tests and previews alongside the mailer.
 
 ## Rails 8 Mailer Notes
 
 - **Solid Queue:** `deliver_later` uses database-backed queue (no Redis)
-- **Previews:** Always create at `spec/mailers/previews/`
+- **Previews:** Always create under the standard Rails preview paths configured for the app
 - **I18n:** Use `I18n.t` for all subject lines and content
 
 ## ApplicationMailer Base Class
@@ -69,5 +69,5 @@ config.action_mailer.default_url_options = { host: "test.host" }
 
 - [patterns.md](../reference/agents/references/mailer/patterns.md) -- Mailer implementation patterns
 - [templates.md](../reference/agents/references/mailer/templates.md) -- HTML/text layout and template examples
-- [tests.md](../reference/agents/references/mailer/tests.md) -- RSpec mailer tests
+- [tests.md](../reference/agents/references/mailer/tests.md) -- Mailer test patterns (adapt to Minitest)
 - [previews.md](../reference/agents/references/mailer/previews.md) -- ActionMailer preview examples

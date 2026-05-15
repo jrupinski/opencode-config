@@ -4,7 +4,7 @@ description: >-
   Run mutant, read mutation reports, fix alive mutations, and verify coverage.
   Use when running mutation testing, responding to alive mutations, or improving
   test quality. Triggers: "mutation testing", "mutant", "alive mutation", "mutation coverage".
-  WHEN NOT: Writing tests from scratch (use rspec-agent), fixing failing tests, or general code review.
+  WHEN NOT: Writing tests from scratch (use testing-patterns), fixing failing tests, or general code review.
 context: fork
 agent: general-purpose
 model: github-copilot/sonnet
@@ -57,31 +57,31 @@ evil:YourClass#method:YourClass#method:lib/your_class.rb:42:abc12
 
 ## Reporting Format (BLUF)
 
-Lead with the verdict — bottom line up front:
+Lead with the verdict -- bottom line up front:
 
 **If unkillable:**
 
-> **Unkillable.** Both forms are equivalent because \[reason\].
+> **Unkillable.** Both forms are equivalent because [reason].
 > Add to ignore list.
 
 **If killable:**
 
 > **Killable.**
 >
-> **Option A — add test:**
+> **Option A -- add test:**
 >
 > ```diff
 > (test diff)
 > ```
 >
-> **Option B — simplify code:**
+> **Option B -- simplify code:**
 >
 > ```diff
 > (source diff)
 > ```
 
 Always present both options so the user can choose. Include evidence: if
-you cannot think of a test that would kill the mutation, say so — that is
+you cannot think of a test that would kill the mutation, say so -- that is
 valuable signal toward unkillable.
 
 ---
@@ -100,14 +100,14 @@ When the subject is known, scope the run to avoid testing unrelated subjects:
 bundle exec mutant run --fail-fast 'Entities::CreateService#call'
 ```
 
-If the command succeeds, coverage is 100% — done.
-If it fails, find the `evil:` line in the output — it has the subject
+If the command succeeds, coverage is 100% -- done.
+If it fails, find the `evil:` line in the output -- it has the subject
 name, file path, and line number. The diff block immediately after shows
 the original and mutated code.
 
 ### 2. Investigate
 
-Read the source file and existing spec file for the subject.
+Read the source file and existing test file for the subject.
 Ask: **"Is the mutated code acceptable for all valid inputs?"**
 
 ### 3. Decide and Act
@@ -124,7 +124,7 @@ Re-run mutant (step 1) until 100%. If the same mutation survives after
 2 attempts, evaluate whether it is unkillable.
 
 ```bash
-bundle exec rspec  # full suite must pass
+bin/rails test
 ```
 
 ### 5. Commit
@@ -143,25 +143,25 @@ Add a test when the mutated code is wrong but the existing tests do not
 prove it. The test must pass with the original code and fail with the
 mutated code. Common reasons a test is missing:
 
-- Only one value of a boolean/flag is tested — add the other.
-- A collection has one element, so `next` and `break` behave the same —
+- Only one value of a boolean/flag is tested -- add the other.
+- A collection has one element, so `next` and `break` behave the same --
   add a test with multiple elements.
 - Two objects return the same value in test data, hiding which one the
-  code actually uses — add test data where they differ.
+  code actually uses -- add test data where they differ.
 - A method has a default parameter, and all tests pass the argument
-  explicitly — add a test that omits the argument.
+  explicitly -- add a test that omits the argument.
 
 ### When to Simplify Code
 
 Simplify when the mutated code is correct for all valid inputs. Apply the
-mutation's change directly to the source code — do not restructure or
+mutation's change directly to the source code -- do not restructure or
 rewrite, just accept the mutated form.
 
 Mutant encodes the **principle of least power**: use the most constrained
 primitive that satisfies the requirement. When Ruby offers multiple methods
 that overlap in behavior but differ in power, mutant replaces the more
 powerful one with the less powerful one. If tests still pass, you did not
-need the extra power — accept the simpler form.
+need the extra power -- accept the simpler form.
 
 Before accepting a simplification, verify the mutation preserves behavior
 across the method's full input domain and all call sites.
@@ -181,10 +181,10 @@ disappear without proving the code is correct. The correct sequence:
 When the original and mutated code produce the same result for all inputs,
 the mutation is **equivalent**. Equivalent does NOT mean unkillable.
 Ask: does the mutated form use a more constrained primitive? If yes, it IS
-the simplification — apply it to the source.
+the simplification -- apply it to the source.
 
-Examples: `method` → `public_method` (restricts to public API),
-`kind_of?` → `instance_of?` (restricts to exact class).
+Examples: `method` -> `public_method` (restricts to public API),
+`kind_of?` -> `instance_of?` (restricts to exact class).
 
 A mutation is only **unkillable** when you cannot add a test AND you cannot
 apply the mutation to the source.
@@ -224,7 +224,7 @@ its alive mutations. Commit each fix with the ignore list removal included.
 
 - [ ] Each alive mutation has a clear action: add test or simplify code.
 - [ ] New tests fail against the mutated code, not just pass against the original.
-- [ ] Full RSpec suite passes after each change (`bundle exec rspec`).
+- [ ] Full test suite passes after each change (`bin/rails test`).
 - [ ] Each commit touches one subject only.
 - [ ] Unkillable mutations are in the ignore list with a comment.
 - [ ] Report: which mutation survived, which option was chosen, and why.

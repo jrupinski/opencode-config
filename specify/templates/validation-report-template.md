@@ -24,8 +24,8 @@
   - NOT COVERED: No evidence of implementation found
 
   Evidence types:
-  - Test (pass): RSpec test matched by description or metadata tag, passing
-  - Test (fail): RSpec test matched, but failing
+  - Test (pass): Test matched by description or metadata tag, passing
+  - Test (fail): Test matched, but failing
   - Convention: Rails file exists at expected path (model, controller, etc.)
   - AI match: LLM found implementing code via semantic search
   - None: No evidence found
@@ -40,7 +40,7 @@
 | Layer | Method | Requirements Matched | Notes |
 |-------|--------|---------------------|-------|
 | 1 | Structural scan (Rails conventions) | [count] | Entity/file existence |
-| 2 | Test coverage mapping (RSpec) | [count] | Description/tag matching |
+| 2 | Test coverage mapping | [count] | Description/tag matching |
 | 3 | AI semantic analysis | [count] | Confidence-based code search |
 | 4 | Acceptance test generation | [count] | On-demand, user-approved |
 
@@ -67,4 +67,4 @@
 - Layer 1 (structural) and Layer 2 (test mapping) are deterministic and fast
 - Layer 3 (AI semantic) is probabilistic — "LIKELY COVERED" means evidence was found but should be verified
 - Layer 4 (acceptance test generation) only runs if user opts in
-- RSpec metadata tags (`requirement: "FR-001"`) improve Layer 2 precision but are not required
+- Metadata tags (`requirement: "FR-001"`) improve Layer 2 precision but are not required

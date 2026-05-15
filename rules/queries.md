@@ -1,7 +1,7 @@
 ---
 paths:
   - "app/queries/**/*.rb"
-  - "spec/queries/**/*.rb"
+  - "test/queries/**/*.rb"
 ---
 
 # Query Object Conventions

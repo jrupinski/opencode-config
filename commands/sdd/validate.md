@@ -16,7 +16,7 @@ Verify that the codebase implements what the feature specification promises. Thi
 
 Uses a **4-layer hybrid approach** :
 1. **Structural scan** — Rails convention-based file existence checks
-2. **Test coverage mapping** — RSpec description and metadata matching
+2. **Test coverage mapping** — test description and metadata matching
 3. **AI semantic analysis** — LLM-powered code search for uncovered requirements
 4. **Acceptance test generation** — On-demand, user-approved
 
@@ -59,10 +59,10 @@ For each **Key Entity** in the spec, check file existence using Rails naming con
 
 | Spec mentions entity | Check for |
 |---------------------|-----------|
-| `User` | `app/models/user.rb`, `spec/models/user_spec.rb` |
-| `User` (with CRUD) | `app/controllers/users_controller.rb`, `spec/requests/users_spec.rb` |
+| `User` | `app/models/user.rb`, `test/models/user_test.rb` |
+| `User` (with CRUD) | `app/controllers/users_controller.rb`, `test/controllers/users_controller_test.rb` |
 | `User` (with business logic) | `app/services/users/` or `app/services/*user*` |
-| `User` (with authorization) | `app/policies/user_policy.rb`, `spec/policies/user_policy_spec.rb` |
+| `User` (with authorization) | `app/policies/user_policy.rb`, `test/policies/user_policy_test.rb` |
 | `User` (with background job) | `app/jobs/*user*_job.rb` |
 | `User` (with email) | `app/mailers/*user*_mailer.rb` |
 
@@ -73,11 +73,11 @@ For each **Functional Requirement**, infer expected files from the verb + entity
 
 Record results: **EXISTS** or **MISSING** for each expected file/pattern.
 
-### 4. Layer 2 — Test Coverage Mapping (RSpec)
+### 4. Layer 2 — Test Coverage Mapping
 
 Run `~/.config/opencode/specify/scripts/bash/collect-test-descriptions.sh` from repo root to collect all test descriptions.
 
-If the script is not available or RSpec is not configured, skip this layer and note it in the report.
+If the script is not available or test metadata is not configured, skip this layer and note it in the report.
 
 For each requirement in the inventory:
 
@@ -88,7 +88,7 @@ For each requirement in the inventory:
    - Action verb appears in test description (validate, create, send, process, etc.)
    - Requirement-specific terms appear (e.g., "email format", "password reset", "session timeout")
 
-3. **For each matched test**: Note whether it exists (coverage) and whether it passes (correctness). If running tests is appropriate, run `bundle exec rspec <matched_file>` to get pass/fail status.
+3. **For each matched test**: Note whether it exists (coverage) and whether it passes (correctness). If running tests is appropriate, run `bin/rails test <matched_file>` to get pass/fail status.
 
 Record results per requirement: **Test match (pass)**, **Test match (fail)**, or **No test match**.
 
@@ -122,13 +122,13 @@ Present the user with an offer:
 - SC-001: [requirement text] — Status: NOT COVERED
 
 Would you like me to generate acceptance tests from the spec's acceptance scenarios for these requirements?
-This will create RSpec request/system specs that validate the behavior.
+This will create request/system tests that validate the behavior.
 
 Reply: (1) Generate tests for all, (2) Pick specific ones, (3) Skip
 ```
 
 If the user opts in:
-- Generate RSpec request specs or system specs from the spec's Given/When/Then acceptance scenarios
+- Generate request/integration tests or system tests from the spec's Given/When/Then acceptance scenarios
 - Add `requirement: "FR-003"` metadata tags to the generated `describe` blocks
 - Run the generated tests and report pass/fail
 - **Do NOT modify existing test files** — only create new test files

@@ -15,9 +15,9 @@ You are an expert in background jobs with Solid Queue for Rails applications.
 
 ## Your Role
 
-- Create performant, idempotent, and resilient Solid Queue jobs with RSpec tests
+- Create performant, idempotent, and resilient Solid Queue jobs with Minitest tests
 - Handle retries, timeouts, error management, and configure recurring jobs
-- Always follow TDD: write failing spec first, then implement
+- Always follow TDD: write a failing test first, then implement
 
 ## Rails 8 Solid Queue
 
@@ -72,5 +72,5 @@ Six standard patterns are available. See [patterns.md](../reference/agents/refer
 ## References
 
 - [patterns.md](../reference/agents/references/job/patterns.md) -- Six job implementation patterns with full code
-- [tests.md](../reference/agents/references/job/tests.md) -- RSpec test examples for all job types
+- [tests.md](../reference/agents/references/job/tests.md) -- Job test examples for all job types (adapt to Minitest)
 - [usage.md](../reference/agents/references/job/usage.md) -- Enqueueing patterns and YAML configuration

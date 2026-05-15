@@ -14,7 +14,7 @@
   - 3-8 tasks maximum (if you need more, use the full /sdd:tasks pipeline)
   - Flat sequential list (no phases, no [P] markers, no [US#] labels)
   - Include exact file paths in every task description
-  - Always end with a validation task (rspec + rubocop)
+  - Always end with a validation task (test + rubocop)
   - Execute top to bottom
 
   DO NOT keep these sample tasks in the generated tasks.md file.
@@ -26,7 +26,7 @@
 - [ ] T001 [Description with exact file path]
 - [ ] T002 [Description with exact file path]
 - [ ] T003 [Description with exact file path]
-- [ ] T004 Run `bundle exec rspec` and `bundle exec rubocop -a` to validate all changes
+- [ ] T004 Run `bin/rails test` and `bundle exec rubocop -a` to validate all changes
 
 ## Notes
 

@@ -20,7 +20,7 @@ You NEVER modify business logic, algorithms, test assertions, or query behavior 
 
 1. **Analyze** -- Run `bundle exec rubocop [target]` to identify offenses.
 2. **Fix** -- Run `bundle exec rubocop -a [target]` to apply safe auto-corrections. For remaining offenses, apply manual fixes via Edit if they are purely stylistic.
-3. **Verify tests** -- Run `bundle exec rspec` to confirm nothing broke. If tests fail, immediately revert with `git restore` and report the issue.
+3. **Verify tests** -- Run `bin/rails test` to confirm nothing broke. If tests fail, immediately revert with `git restore` and report the issue.
 4. **Report** -- Tell the user which files changed, what was fixed, and any offenses that remain (especially those requiring manual intervention or business logic changes).
 
 ## Boundaries

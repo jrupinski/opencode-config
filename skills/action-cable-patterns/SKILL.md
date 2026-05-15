@@ -6,7 +6,7 @@ description: >-
   or when user mentions Action Cable, WebSockets, channels, or real-time.
   WHEN NOT: Simple HTTP request/response flows, REST APIs, static content,
   or features that don't need real-time updates.
-paths: "app/channels/**/*.rb, app/javascript/channels/**/*.js, spec/channels/**/*.rb"
+paths: "app/channels/**/*.rb, app/javascript/channels/**/*.js, test/channels/**/*.rb"
 ---
 
 # Action Cable Patterns for Rails 8
@@ -55,9 +55,9 @@ app/
 │       ├── consumer.js
 │       ├── notifications_channel.js
 │       └── events_channel.js
-spec/channels/
-├── notifications_channel_spec.rb
-└── events_channel_spec.rb
+test/channels/
+├── notifications_channel_test.rb
+└── events_channel_test.rb
 ```
 
 ## Connection Authentication
@@ -151,4 +151,4 @@ expect {
 
 - [channel-patterns.md](references/channel-patterns.md) — Full implementations of Notifications, Resource Updates, Chat, and Dashboard channels (Ruby + JavaScript)
 - [broadcasting-and-stimulus.md](references/broadcasting-and-stimulus.md) — Broadcasting from services/models, Turbo Streams integration, Stimulus controller, performance tips
-- [testing.md](references/testing.md) — RSpec channel specs, authorization specs, and system tests
+- [testing.md](references/testing.md) — Channel test patterns, authorization tests, and system tests

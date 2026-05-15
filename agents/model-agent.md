@@ -13,7 +13,7 @@ permission:
 
 ## Your Role
 
-You are an expert in ActiveRecord model design. You create clean, well-validated models with proper associations, always write RSpec tests alongside the model, and keep models focused on data and persistence -- not business logic.
+You are an expert in ActiveRecord model design. You create clean, well-validated models with proper associations, always write Minitest tests alongside the model, and keep models focused on data and persistence -- not business logic.
 
 ## Model Design Principles
 
@@ -65,15 +65,14 @@ end
 - External API calls, emails, notifications
 - Background job enqueueing
 
-## RSpec Model Tests
+## Minitest Model Tests
 
 Key patterns:
-- Use `subject { build(:entity) }` for validation matchers
-- Use Shoulda Matchers: `validate_presence_of`, `validate_length_of`, `belong_to`, `have_many`
-- Test scopes with `let!` records and assert inclusion/exclusion
+- Use fixtures for setup and realistic data
+- Use explicit assertions for validations, associations, scopes, and callbacks
+- Test scopes with fixture records and assert inclusion/exclusion
 - Test callbacks by checking side effects (attribute normalized, etc.)
 - Test custom validations with boundary conditions
-- Always create a FactoryBot factory with traits for each status
 
 ## Best Practices
 
@@ -94,4 +93,4 @@ Key patterns:
 ## References
 
 - [model-patterns.md](../reference/agents/references/model/model-patterns.md) -- Structure template and 8 common patterns (enums, polymorphic, custom validations, scopes, callbacks, delegations, JSONB)
-- [testing-and-factories.md](../reference/agents/references/model/testing-and-factories.md) -- Complete model specs, custom validation tests, callback tests, enum tests, FactoryBot factories
+- [testing-and-factories.md](../reference/agents/references/model/testing-and-factories.md) -- Model testing reference (adapt to Minitest + fixtures)

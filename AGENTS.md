@@ -1,54 +1,74 @@
-# Project Configuration
+# Global Agent Configuration
 
-## Tech Stack
+This file defines your default coding-agent baseline across repositories.
+Project-level `AGENTS.md` remains authoritative for repo-specific deviations.
 
-- **Ruby** 3.3, **Rails** 8.1, **PostgreSQL**
-- **Frontend:** Hotwire (Turbo + Stimulus), Tailwind CSS 4, ViewComponent
-- **Testing:** RSpec, FactoryBot, Shoulda Matchers, Capybara
-- **Auth:** `has_secure_password` (Rails 8 built-in), Pundit (authorization)
-- **Background Jobs:** Solid Queue (database-backed, no Redis)
-- **Caching:** Solid Cache | **WebSockets:** Solid Cable
-- **Assets:** Propshaft + Import Maps (no Node.js)
-- **Deployment:** Kamal 2 + Thruster
+## Preferred Stack Baseline
 
-## Architecture
+- **Backend:** Ruby on Rails monolith
+- **Database:** MySQL
+- **Background:** Sidekiq + Redis
+- **Search:** Elasticsearch (Chewy)
+- **Frontend:** Server-rendered Rails + jQuery + Webpack
+- **UI patterns:** ViewComponent + selective Turbo Streams (do not assume Turbo Drive everywhere)
+- **Auth:** Devise/Warden-style is common in mature Rails monoliths; verify auth stack before changes
+- **Tests:** Minitest under `test/`
+- **I18n:** GetText (`locale/app.pot`, `locale/*/app.po`)
 
-```
-app/
-  controllers/     # Thin. Delegates to services. Renders responses.
-  models/          # Persistence: validations, associations, scopes, simple predicates.
-  views/           # ERB markup only. No logic.
-  services/        # Business logic. Orchestrates models, APIs, side effects.
-  queries/         # Complex database queries. Returns relations or hashes.
-  forms/           # Multi-model form objects.
-  policies/        # Pundit authorization. Default deny.
-  presenters/      # View formatting (SimpleDelegator).
-  components/      # ViewComponents (reusable UI with tests).
-  jobs/            # Background jobs (Solid Queue). Must be idempotent.
-  mailers/         # Email delivery. Always HTML + text templates.
-```
+## Architecture Expectations
 
-## Key Commands
+- Keep controllers thin and orchestration-focused.
+- Keep model responsibilities to persistence, associations, validations, and simple predicates.
+- Place business orchestration and side effects in services.
+- Keep views primarily presentational.
+- Respect existing patterns in legacy codebases (including concern-heavy areas and larger classes); favor surgical changes over broad rewrites.
+- Use existing layers where present (`services`, `queries`, `policies`, `presenters`, `components`, `jobs`, `mailers`, `channels`).
+- Do not introduce `app/forms` by default; add form objects only when complexity clearly warrants it.
+- Prefer minimal diffs and avoid broad refactors unless explicitly requested.
+
+## Command Defaults
+
+When `dip.yml` exists, prefer `dip` wrappers over raw host commands.
 
 ```bash
+# Setup
+dip provision
+
+# Runtime
+dip rails s
+dip ash
+dip rails ...
+dip rake ...
+dip bundle ...
+dip yarn ...
+
 # Tests
-bundle exec rspec                              # Full suite
-bundle exec rspec spec/path/to_spec.rb         # Specific file
-bundle exec rspec spec/path/to_spec.rb:25      # Specific line
-
-# Linting
-bundle exec rubocop -a                         # Auto-fix Ruby
-bundle exec rubocop -a app/models/             # Specific directory
-
-# Security
-bin/brakeman --no-pager                        # Static analysis
-bundle exec bundler-audit check --update       # Gem vulnerabilities
-
-# Database
-bin/rails db:migrate                           # Run migrations
-bin/rails db:migrate:status                    # Check status
-bin/rails console                              # Interactive console
+dip test
+dip test test/path/to/file_test.rb
+dip test test/path/to/file_test.rb:LINE
 ```
+
+If `dip` is not available in a repo, fall back to native commands documented in that repo.
+
+## Quality and CI Parity
+
+Prefer the narrowest relevant checks first, then broaden as needed.
+
+```bash
+bundle exec rubocop
+bundle exec bundle-audit check --update
+bundle exec brakeman -q -w2
+```
+
+If project CI has additional parity checks (for example, gettext verification or asset build steps), run those after relevant changes.
+
+## GetText Rules
+
+When changing user-visible translatable strings:
+
+1. Run `dip rake gettext:translate` (or repo-specific equivalent).
+2. Include generated `locale/app.pot` and `locale/*/app.po` updates.
+3. Do not hand-edit `.pot`/`.po` as a substitute for extraction/merge tasks.
 
 ## Development Workflow
 

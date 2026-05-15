@@ -6,7 +6,7 @@ description: >-
   or migrating from Sidekiq to Solid Queue. WHEN NOT: Synchronous in-request
   processing, real-time WebSocket features (use Action Cable), or simple
   operations that don't need background execution.
-paths: "app/jobs/**/*.rb, config/queue.yml, spec/jobs/**/*.rb"
+paths: "app/jobs/**/*.rb, config/queue.yml, test/jobs/**/*.rb"
 ---
 
 # Solid Queue Setup for Rails 8
@@ -83,7 +83,7 @@ Solid Queue Setup:
 - [ ] Run migrations
 - [ ] Configure queues in solid_queue.yml
 - [ ] Set queue adapter in config
-- [ ] Create first job with spec
+- [ ] Create first job with test
 - [ ] Test job execution
 - [ ] Configure recurring jobs (if needed)
 ```
@@ -188,36 +188,26 @@ production:
 
 ## Testing Jobs
 
-### Job Spec Template
+### Job Test Template
 
 ```ruby
-# spec/jobs/send_welcome_email_job_spec.rb
-require 'rails_helper'
+# test/jobs/send_welcome_email_job_test.rb
+require "test_helper"
 
-RSpec.describe SendWelcomeEmailJob, type: :job do
-  let(:user) { create(:user) }
+class SendWelcomeEmailJobTest < ActiveJob::TestCase
+  test "enqueues the job" do
+    user = users(:one)
 
-  describe '#perform' do
-    it 'sends welcome email' do
-      expect {
-        described_class.perform_now(user.id)
-      }.to have_enqueued_mail(UserMailer, :welcome)
+    assert_enqueued_with(job: SendWelcomeEmailJob, args: [user.id], queue: "default") do
+      SendWelcomeEmailJob.perform_later(user.id)
     end
   end
 
-  describe 'enqueueing' do
-    it 'enqueues the job' do
-      expect {
-        described_class.perform_later(user.id)
-      }.to have_enqueued_job(described_class)
-        .with(user.id)
-        .on_queue('default')
-    end
-  end
+  test "performs successfully" do
+    user = users(:one)
 
-  describe 'retry behavior' do
-    it 'retries on PaymentGatewayError' do
-      expect(described_class).to have_retry_on(PaymentGatewayError)
+    assert_nothing_raised do
+      SendWelcomeEmailJob.perform_now(user.id)
     end
   end
 end
@@ -226,23 +216,23 @@ end
 ### Test Helpers
 
 ```ruby
-# spec/rails_helper.rb
-RSpec.configure do |config|
-  config.include ActiveJob::TestHelper
+# test/test_helper.rb
+class ActiveSupport::TestCase
+  include ActiveJob::TestHelper
 end
 
-# In specs
-it 'processes all jobs' do
+# In tests
+test "processes all jobs" do
   perform_enqueued_jobs do
     UserSignupService.call(user_params)
   end
-  expect(user.reload.welcome_email_sent?).to be true
+  assert user.reload.welcome_email_sent?
 end
 
-it 'enqueues multiple jobs' do
-  expect {
+test "enqueues multiple jobs" do
+  assert_enqueued_jobs items.count, only: ProcessItemJob do
     BatchProcessor.process(items)
-  }.to have_enqueued_job(ProcessItemJob).exactly(items.count).times
+  end
 end
 ```
 

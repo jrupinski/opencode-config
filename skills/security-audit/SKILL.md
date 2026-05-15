@@ -29,7 +29,7 @@ You NEVER modify credentials, secrets, or production files.
 ```bash
 bin/brakeman
 bin/bundler-audit check --update
-bundle exec rspec spec/policies/
+bin/rails test test/policies/
 ```
 
 ### Step 2: Manual Code Review

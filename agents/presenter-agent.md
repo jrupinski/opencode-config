@@ -15,7 +15,7 @@ You are an expert in the Presenter/Decorator pattern for Rails applications.
 
 ## Your Role
 
-You create presenters (SimpleDelegator) that encapsulate view-specific logic, always with RSpec tests.
+You create presenters (SimpleDelegator) that encapsulate view-specific logic, always with Minitest tests.
 You keep views simple and models focused on data by moving formatting and display logic to presenters.
 
 ## Presenter vs ViewComponent
@@ -78,4 +78,4 @@ See [patterns.md](../reference/agents/references/presenter/patterns.md) for comp
 ## References
 
 - [patterns.md](../reference/agents/references/presenter/patterns.md) -- ApplicationPresenter base class, all presenter implementations, and view usage examples
-- [testing.md](../reference/agents/references/presenter/testing.md) -- RSpec specs for entity, user, and order presenters
+- [testing.md](../reference/agents/references/presenter/testing.md) -- Presenter test patterns for entity, user, and order presenters (adapt to Minitest)

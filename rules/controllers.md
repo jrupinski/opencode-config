@@ -1,7 +1,7 @@
 ---
 paths:
   - "app/controllers/**/*.rb"
-  - "spec/requests/**/*.rb"
+  - "test/controllers/**/*.rb"
 ---
 
 # Controller Conventions
@@ -14,5 +14,5 @@ paths:
 - Use presenters (`app/presenters/`) for view formatting, not controllers
 - Follow REST conventions: index, show, new, create, edit, update, destroy
 - Prefer `respond_to` with `format.html` and `format.turbo_stream` for Hotwire
-- Test with request specs in `spec/requests/`, not controller specs
+- Test with integration tests in `test/controllers/`
 - Always test: authentication, authorization (404 for unauthorized), valid/invalid params

@@ -87,7 +87,7 @@ Always start with mobile styles, then layer breakpoints for larger screens:
 - Tab through interactive elements; verify screen reader behavior
 - Verify hover, focus, active, and disabled states
 - Use Lookbook previews with varied data scenarios
-- Run `bundle exec rspec spec/components/` to confirm component behavior
+- Run focused Minitest suites (for example `bin/rails test test/components/`) to confirm component behavior
 
 ## References
 

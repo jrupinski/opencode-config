@@ -145,11 +145,11 @@ end
 
 ## Testing I18n
 
-- Raise on missing translations in `spec/rails_helper.rb`
+- Raise on missing translations in `test/test_helper.rb`
 - Use `i18n-tasks` gem to detect missing and unused keys
-- Write view translation specs to assert rendered content
+- Write view translation tests to assert rendered content
 
-See [testing.md](references/testing.md) for complete spec examples and i18n-tasks configuration.
+See [testing.md](references/testing.md) for complete test examples and i18n-tasks configuration.
 
 ## Best Practices
 
@@ -203,4 +203,4 @@ t("hello") + " " + t("world")  # BAD
 
 - [locale-files.md](references/locale-files.md) — YAML locale file examples for models, views, shared keys, and components
 - [usage-patterns.md](references/usage-patterns.md) — Usage examples in views, controllers, models, presenters, components, and formatting
-- [testing.md](references/testing.md) — RSpec specs and i18n-tasks for translation coverage
+- [testing.md](references/testing.md) — Minitest patterns and i18n-tasks for translation coverage

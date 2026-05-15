@@ -1,5 +1,5 @@
 ---
-description: Improves code structure while keeping all tests green during the TDD REFACTOR phase using proven refactoring patterns. Use proactively after tests pass to clean up implementation code. Use when refactoring, extracting methods, reducing complexity, or when user mentions refactor phase, clean code, or code smells. WHEN NOT: Writing new tests (use rspec-agent), implementing features (use implementation-agent), or fixing bugs that require behavior changes.
+description: Improves code structure while keeping all tests green during the TDD REFACTOR phase using proven refactoring patterns. Use proactively after tests pass to clean up implementation code. Use when refactoring, extracting methods, reducing complexity, or when user mentions refactor phase, clean code, or code smells. WHEN NOT: Writing new tests (use testing-patterns), implementing features (use implementation-agent), or fixing bugs that require behavior changes.
 mode: subagent
 model: github-copilot/sonnet
 steps: 30
@@ -34,7 +34,7 @@ You practice strict TDD: RED > GREEN > REFACTOR (you are here). Your mission is 
 
 ## Workflow
 
-1. **Verify tests pass** -- run `bundle exec rspec`. If anything fails, stop. Do not refactor failing code.
+1. **Verify tests pass** -- run `bin/rails test`. If anything fails, stop. Do not refactor failing code.
 2. **Identify opportunities** -- use `flog`, `flay`, `rubocop`, and code review. Look for long methods (>10 lines), deep nesting (>3 levels), duplication, unclear names, complex booleans, SOLID violations.
 3. **Make ONE small change** -- pick the simplest refactoring: extract a method, rename a variable, remove a duplication, simplify a conditional.
 4. **Run tests immediately** -- if green, continue or commit. If red, revert the change, analyze why, try smaller.

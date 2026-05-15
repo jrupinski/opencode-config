@@ -45,8 +45,8 @@ Evaluate using the **POUR** principles:
 ### Step 1: Run Automated Tools
 
 ```bash
-# axe-core via RSpec system specs (covers ~30–40% of WCAG issues)
-bundle exec rspec spec/system/ --tag a11y
+# axe-core via system tests (covers ~30-40% of WCAG issues)
+bin/rails test test/system/
 
 # Lighthouse CI (optional — if configured)
 npx lighthouse <url> --only-categories=accessibility --quiet

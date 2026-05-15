@@ -3,9 +3,9 @@ paths:
   - "app/views/**/*.erb"
   - "app/components/**/*.rb"
   - "app/components/**/*.erb"
-  - "spec/components/**/*.rb"
+  - "test/components/**/*.rb"
   - "app/presenters/**/*.rb"
-  - "spec/presenters/**/*.rb"
+  - "test/presenters/**/*.rb"
 ---
 
 # View & Component Conventions

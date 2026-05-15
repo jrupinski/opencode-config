@@ -1,7 +1,7 @@
 ---
 paths:
   - "app/services/**/*.rb"
-  - "spec/services/**/*.rb"
+  - "test/services/**/*.rb"
 ---
 
 # Service Object Conventions
@@ -14,4 +14,4 @@ paths:
 - Inherit from `ApplicationService` base class (`app/services/application_service.rb`)
 - Inject dependencies via constructor for testability
 - Wrap multi-model operations in `ActiveRecord::Base.transaction`
-- Test both success and failure paths with `subject(:result)`
+- Test both success and failure paths with explicit Minitest assertions

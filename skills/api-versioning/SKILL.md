@@ -1,11 +1,11 @@
 ---
 name: api-versioning
 description: >-
-  Implements RESTful API design with versioning and request specs. Use when
+  Implements RESTful API design with versioning and request/integration tests. Use when
   building APIs, adding API endpoints, versioning APIs, or when user mentions
   REST, JSON API, or API design. WHEN NOT: Internal-only endpoints, HTML views,
   Turbo Stream responses, or APIs without external consumers.
-paths: "app/controllers/api/**/*.rb, spec/requests/api/**/*.rb"
+paths: "app/controllers/api/**/*.rb, test/controllers/api/**/*.rb"
 ---
 
 # API Versioning for Rails
@@ -218,77 +218,40 @@ end
 
 ## Testing APIs
 
-### Request Spec Template
+### Request/Integration Test Template
 
 ```ruby
-# spec/requests/api/v1/users_spec.rb
-require 'rails_helper'
+# test/controllers/api/v1/users_controller_test.rb
+require "test_helper"
 
-RSpec.describe 'Api::V1::Users', type: :request do
-  let(:headers) { { 'Accept' => 'application/json', 'Content-Type' => 'application/json' } }
-
-  describe 'GET /api/v1/users' do
-    let!(:users) { create_list(:user, 3) }
-
-    it 'returns all users' do
-      get '/api/v1/users', headers: headers
-
-      expect(response).to have_http_status(:ok)
-      expect(json_response['data'].size).to eq(3)
-    end
-
-    it 'returns paginated results' do
-      get '/api/v1/users', params: { page: 1 }, headers: headers
-
-      expect(json_response['meta']).to include('current_page', 'total_pages')
-    end
+class Api::V1::UsersControllerTest < ActionDispatch::IntegrationTest
+  setup do
+    @headers = { "Accept" => "application/json", "Content-Type" => "application/json" }
+    @user = users(:one)
   end
 
-  describe 'GET /api/v1/users/:id' do
-    let(:user) { create(:user) }
+  test "GET /api/v1/users returns users" do
+    get "/api/v1/users", headers: @headers
 
-    it 'returns the user' do
-      get "/api/v1/users/#{user.id}", headers: headers
-
-      expect(response).to have_http_status(:ok)
-      expect(json_response['data']['id']).to eq(user.id)
-    end
-
-    context 'when user not found' do
-      it 'returns 404' do
-        get '/api/v1/users/999999', headers: headers
-
-        expect(response).to have_http_status(:not_found)
-      end
-    end
+    assert_response :ok
+    assert JSON.parse(response.body)["data"].present?
   end
 
-  describe 'POST /api/v1/users' do
-    let(:valid_params) { { user: { name: 'Test', email: 'test@example.com' } } }
+  test "GET /api/v1/users/:id returns the user" do
+    get "/api/v1/users/#{@user.id}", headers: @headers
 
-    it 'creates a user' do
-      expect {
-        post '/api/v1/users', params: valid_params.to_json, headers: headers
-      }.to change(User, :count).by(1)
-
-      expect(response).to have_http_status(:created)
-    end
-
-    context 'with invalid params' do
-      let(:invalid_params) { { user: { name: '', email: '' } } }
-
-      it 'returns validation errors' do
-        post '/api/v1/users', params: invalid_params.to_json, headers: headers
-
-        expect(response).to have_http_status(:unprocessable_entity)
-        expect(json_response['errors']).to be_present
-      end
-    end
+    assert_response :ok
+    assert_equal @user.id, JSON.parse(response.body)["data"]["id"]
   end
 
-  # Helper method
-  def json_response
-    JSON.parse(response.body)
+  test "POST /api/v1/users creates a user" do
+    assert_difference("User.count", 1) do
+      post "/api/v1/users",
+           params: { user: { name: "Test", email: "test@example.com" } }.to_json,
+           headers: @headers
+    end
+
+    assert_response :created
   end
 end
 ```

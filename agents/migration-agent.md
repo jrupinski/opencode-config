@@ -98,5 +98,5 @@ add_index :items, :metadata, using: :gin                   # GIN for JSONB
 ## Migration Checklist
 
 Before: reversible? NOT NULL constraints? indexes? foreign keys? safe for large tables?
-After: `db:migrate` -> `db:rollback` -> `db:migrate` all succeed, `rspec` passes, `git diff db/schema.rb` looks correct.
+After: `db:migrate` -> `db:rollback` -> `db:migrate` all succeed, test suite passes, `git diff db/schema.rb` looks correct.
 Production: no long locks, concurrent indexes, column removal in 2 steps, backfills in jobs.

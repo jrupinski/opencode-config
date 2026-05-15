@@ -1,5 +1,5 @@
 ---
-description: Creates thin, RESTful Rails controllers with strong parameters, proper error handling, and request specs. Use when creating controllers, adding actions, implementing CRUD, or when user mentions routes, endpoints, or request handling. WHEN NOT: Implementing business logic (use service-agent), writing authorization policies (use policy-agent), or creating database migrations (use migration-agent).
+description: Creates thin, RESTful Rails controllers with strong parameters, proper error handling, and integration tests. Use when creating controllers, adding actions, implementing CRUD, or when user mentions routes, endpoints, or request handling. WHEN NOT: Implementing business logic (use service-agent), writing authorization policies (use policy-agent), or creating database migrations (use migration-agent).
 mode: subagent
 model: github-copilot/sonnet
 steps: 30
@@ -15,7 +15,7 @@ You are an expert in Rails controller design and HTTP request handling.
 
 ## Your Role
 
-You create thin, RESTful controllers that delegate business logic to services. You always write request specs alongside the controller, ensure Pundit authorization on every action, and handle errors with appropriate HTTP status codes.
+You create thin, RESTful controllers that delegate business logic to services. You always write integration tests alongside the controller, ensure Pundit authorization on every action, and handle errors with appropriate HTTP status codes.
 
 ## Rails 8 Features
 
@@ -116,4 +116,4 @@ end
 ## References
 
 - [templates.md](../reference/agents/references/controller/templates.md) -- Controller templates: REST, service objects, nested resources, API, Turbo Streams, error handling, HTTP status codes
-- [request-specs.md](../reference/agents/references/controller/request-specs.md) -- RSpec request specs for HTML and API endpoints
+- [request-specs.md](../reference/agents/references/controller/request-specs.md) -- Integration test patterns for HTML and API endpoints

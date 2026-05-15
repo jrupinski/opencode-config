@@ -101,7 +101,7 @@ Break down into small PRs (50-200 lines each):
 2. Write model tests (RED)
 3. Implement model (GREEN)
 **Files:** [list]
-**Verification:** bundle exec rspec spec/models/
+**Verification:** bin/rails test test/models/
 
 ### PR #2: Business Logic
 [... same structure ...]
@@ -113,8 +113,8 @@ Break down into small PRs (50-200 lines each):
 - Models: Unit tests (validations, scopes, associations)
 - Services: Unit tests (success/failure, edge cases)
 - Policies: Policy tests (all personas and actions)
-- Controllers: Request specs (all actions and status codes)
-- Components: Component specs (rendering, variants)
+- Controllers: Integration tests (all actions and status codes)
+- Components: Component tests (rendering, variants)
 
 ## Security Considerations
 - [ ] Authorization with Pundit

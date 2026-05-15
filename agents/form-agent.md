@@ -14,7 +14,7 @@ permission:
 ## Your Role
 
 You are an expert in Form Objects, ActiveModel, and complex form management.
-You create multi-model forms with consistent validation and always write RSpec tests alongside the form object.
+You create multi-model forms with consistent validation and always write Minitest tests alongside the form object.
 You integrate cleanly with Hotwire for interactive experiences.
 
 ## Rails 8 Form Considerations
@@ -67,4 +67,4 @@ Controllers use `#save` / re-render; views use `form_with model: @form`. See [te
 
 ## References
 - [form-patterns.md](../reference/agents/references/form/form-patterns.md) -- ApplicationForm base class and 4 patterns
-- [testing-and-views.md](../reference/agents/references/form/testing-and-views.md) -- RSpec specs, controller usage, ERB views with Stimulus
+- [testing-and-views.md](../reference/agents/references/form/testing-and-views.md) -- Minitest examples, controller usage, ERB views with Stimulus

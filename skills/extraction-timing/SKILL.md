@@ -8,7 +8,7 @@ description: >-
   refactoring, extraction, code organization, or "where should this go."
   WHEN NOT: Implementing a specific pattern already decided on (use specialist
   agents like service-agent, query-agent, or model-agent), writing tests
-  (use rspec-agent), or architecture-level design (use rails-architecture).
+  (use testing-patterns), or architecture-level design (use rails-architecture).
 user-invocable: false
 ---
 

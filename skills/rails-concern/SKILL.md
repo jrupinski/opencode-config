@@ -12,12 +12,12 @@ paths: "app/models/concerns/**/*.rb, app/controllers/concerns/**/*.rb"
 
 # Rails Concern Generator (TDD)
 
-Creates concerns (ActiveSupport::Concern modules) for shared behavior with specs first.
+Creates concerns (ActiveSupport::Concern modules) for shared behavior with tests first.
 
 ## Quick Start
 
-1. Write failing spec testing the concern behavior
-2. Run spec to confirm RED
+1. Write failing test for the concern behavior
+2. Run test to confirm RED
 3. Implement concern in `app/models/concerns/` or `app/controllers/concerns/`
 4. Run spec to confirm GREEN
 
@@ -37,39 +37,30 @@ Creates concerns (ActiveSupport::Concern modules) for shared behavior with specs
 
 ## TDD Workflow
 
-### Step 1: Create Concern Spec (RED)
+### Step 1: Create Concern Test (RED)
 
 For **Model Concerns**, test via a model that includes it:
 
 ```ruby
-# spec/models/concerns/[concern_name]_spec.rb
-RSpec.describe [ConcernName] do
-  # Create a test class that includes the concern
-  let(:test_class) do
-    Class.new(ApplicationRecord) do
-      self.table_name = "events"  # Use existing table
-      include [ConcernName]
-    end
+# test/models/concerns/[concern_name]_test.rb
+require "test_helper"
+
+class ConcernNameTest < ActiveSupport::TestCase
+  class TestClass < ApplicationRecord
+    self.table_name = "events"
+    include ConcernName
   end
 
-  let(:instance) { test_class.new }
-
-  describe "included behavior" do
-    it "adds the expected methods" do
-      expect(instance).to respond_to(:method_from_concern)
-    end
+  test "adds expected instance method" do
+    assert_respond_to TestClass.new, :method_from_concern
   end
 
-  describe "#method_from_concern" do
-    it "behaves as expected" do
-      expect(instance.method_from_concern).to eq(expected_value)
-    end
+  test "method behaves as expected" do
+    assert_equal expected_value, TestClass.new.method_from_concern
   end
 
-  describe "class methods" do
-    it "adds scope" do
-      expect(test_class).to respond_to(:scope_name)
-    end
+  test "adds expected scope" do
+    assert_respond_to TestClass, :scope_name
   end
 end
 ```
@@ -77,44 +68,35 @@ end
 Alternative: Test through an actual model that uses the concern:
 
 ```ruby
-# spec/models/event_spec.rb
-RSpec.describe Event, type: :model do
-  describe "[ConcernName] behavior" do
-    describe "#method_from_concern" do
-      let(:event) { build(:event) }
-
-      it "does something" do
-        expect(event.method_from_concern).to eq(expected)
-      end
-    end
+# test/models/event_test.rb
+class EventTest < ActiveSupport::TestCase
+  test "concern behavior" do
+    event = events(:one)
+    assert_equal expected, event.method_from_concern
   end
 end
 ```
 
-For **Controller Concerns**, test via request specs:
+For **Controller Concerns**, test via integration tests:
 
 ```ruby
-# spec/requests/[feature]_spec.rb
-RSpec.describe "[Feature]", type: :request do
-  describe "pagination (from Paginatable concern)" do
-    let(:user) { create(:user) }
-    before { sign_in user }
-
-    it "paginates results" do
-      create_list(:resource, 30, account: user.account)
-      get resources_path
-      expect(response.body).to include("page")
-    end
+# test/controllers/[feature]_test.rb
+class FeatureTest < ActionDispatch::IntegrationTest
+  test "pagination from concern" do
+    sign_in_as users(:david)
+    get resources_path
+    assert_response :success
+    assert_includes response.body, "page"
   end
 end
 ```
 
-### Step 2: Run Spec (Confirm RED)
+### Step 2: Run Test (Confirm RED)
 
 ```bash
-bundle exec rspec spec/models/concerns/[concern_name]_spec.rb
+bin/rails test test/models/concerns/[concern_name]_test.rb
 # OR
-bundle exec rspec spec/models/[model]_spec.rb
+bin/rails test test/models/[model]_test.rb
 ```
 
 ### Step 3: Implement Concern (GREEN)
@@ -186,10 +168,10 @@ module [ConcernName]
 end
 ```
 
-### Step 4: Run Spec (Confirm GREEN)
+### Step 4: Run Test (Confirm GREEN)
 
 ```bash
-bundle exec rspec spec/models/concerns/[concern_name]_spec.rb
+bin/rails test test/models/concerns/[concern_name]_test.rb
 ```
 
 ## Common Concern Patterns
@@ -328,11 +310,11 @@ end
 
 ## Checklist
 
-- [ ] Spec written first (RED)
+- [ ] Test written first (RED)
 - [ ] Uses `extend ActiveSupport::Concern`
 - [ ] `included` block for callbacks/validations/scopes
 - [ ] `class_methods` block for class-level methods
 - [ ] Instance methods outside blocks
 - [ ] Single responsibility (one purpose per concern)
 - [ ] Well-named (describes what it adds)
-- [ ] All specs GREEN
+- [ ] All tests GREEN

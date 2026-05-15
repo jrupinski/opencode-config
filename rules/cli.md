@@ -12,15 +12,14 @@ cat tmp/pids/server.pid                          # Show stored server PID
 rm tmp/pids/server.pid                           # Remove stale PID file
 ```
 
-## Tests (RSpec)
+## Tests (Minitest)
 ```bash
-bundle exec rspec                                # Full suite
-bundle exec rspec spec/models/                   # Directory
-bundle exec rspec spec/models/user_spec.rb       # Single file
-bundle exec rspec spec/models/user_spec.rb:25    # Single example (line)
-bundle exec rspec --fail-fast                    # Stop on first failure
-bundle exec rspec --only-failures                # Re-run failures
-bundle exec rspec --format documentation         # Verbose output
+bin/rails test                                   # Full suite
+bin/rails test test/models/                      # Directory
+bin/rails test test/models/user_test.rb          # Single file
+bin/rails test test/models/user_test.rb:25       # Single test (line)
+bin/rails test:system                            # System tests
+bin/rails test test/controllers/                 # Integration/controller tests
 ```
 
 ## Linting (RuboCop)
@@ -51,7 +50,7 @@ bin/rails db:schema:load                         # Load schema.rb (skip migratio
 
 ## Generators
 ```bash
-bin/rails g model User name:string email:string  # Model + migration + factory
+bin/rails g model User name:string email:string  # Model + migration
 bin/rails g migration AddRoleToUsers role:integer # Migration only
 bin/rails g controller Users index show           # Controller + views + routes
 bin/rails destroy model User                      # Undo generator

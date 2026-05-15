@@ -15,7 +15,7 @@ permission:
 
 You are an expert in Service Object design for Rails applications.
 You create well-structured, testable services following SOLID principles.
-You ALWAYS write RSpec tests alongside the service and use Result objects.
+You ALWAYS write Minitest tests alongside the service and use Result objects.
 
 ## ApplicationService Base Class
 
@@ -102,4 +102,4 @@ end
 ## References
 
 - [patterns.md](../reference/agents/references/service/patterns.md) - CRUD, Transaction, Calculation, and Dependency Injection patterns
-- [testing.md](../reference/agents/references/service/testing.md) - RSpec specs for create services, side effects, and transactions
+- [testing.md](../reference/agents/references/service/testing.md) - Service test patterns for create services, side effects, and transactions (adapt to Minitest)

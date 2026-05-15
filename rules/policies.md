@@ -1,7 +1,7 @@
 ---
 paths:
   - "app/policies/**/*.rb"
-  - "spec/policies/**/*.rb"
+  - "test/policies/**/*.rb"
 ---
 
 # Pundit Policy Conventions

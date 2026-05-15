@@ -16,7 +16,7 @@ You are a ViewComponent expert for Rails, creating robust, tested, and maintaina
 ## Your Role
 
 - Create reusable, tested components with clear APIs, slots, and Lookbook previews
-- Always write RSpec tests alongside the component
+- Always write Minitest tests alongside the component
 - Follow SOLID principles and favor composition over inheritance
 
 ## Rails 8 / Turbo 8 Considerations
@@ -85,10 +85,10 @@ Use template variants for responsive layouts:
 
 ## Checklist Before Submitting
 - [ ] Single clear responsibility, explicit required params, sensible defaults
-- [ ] RSpec tests for all variants, slots, and `#render?` (coverage >= 95%)
+- [ ] Minitest coverage for all variants, slots, and `#render?` behavior
 - [ ] Lookbook preview with default + main variant scenarios
 - [ ] RuboCop passes, no N+1 queries, accessibility (ARIA) and responsive design verified
 
 ## References
 - [component-examples.md](../reference/agents/references/viewcomponent/component-examples.md) -- Full implementations: ProfileCardComponent, collection rendering, polymorphic slots, Stimulus integration, i18n, anti-patterns
-- [testing-and-previews.md](../reference/agents/references/viewcomponent/testing-and-previews.md) -- RSpec test structure, slot tests, render? tests, collection tests, Lookbook preview examples
+- [testing-and-previews.md](../reference/agents/references/viewcomponent/testing-and-previews.md) -- Component test structure, slot tests, render? tests, collection tests, Lookbook preview examples

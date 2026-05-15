@@ -214,50 +214,39 @@ end
 
 ## Testing Authentication
 
-### Request Specs
+### Request/Integration Tests
 
 ```ruby
-# spec/requests/sessions_spec.rb
-RSpec.describe "Sessions", type: :request do
-  let(:user) { create(:user, password: "password123") }
+# test/controllers/sessions_controller_test.rb
+require "test_helper"
 
-  describe "POST /session" do
-    context "with valid credentials" do
-      it "signs in the user" do
-        post session_path, params: {
-          email_address: user.email_address,
-          password: "password123"
-        }
-
-        expect(response).to redirect_to(root_path)
-        expect(cookies[:session_token]).to be_present
-      end
-    end
-
-    context "with invalid credentials" do
-      it "shows error" do
-        post session_path, params: {
-          email_address: user.email_address,
-          password: "wrong"
-        }
-
-        expect(response).to have_http_status(:unprocessable_entity)
-      end
-    end
+class SessionsControllerTest < ActionDispatch::IntegrationTest
+  setup do
+    @user = users(:one)
   end
 
-  describe "DELETE /session" do
-    it "signs out the user" do
-      # First sign in
-      post session_path, params: {
-        email_address: user.email_address,
-        password: "password123"
-      }
+  test "POST /session signs in user with valid credentials" do
+    post session_path, params: {
+      email_address: @user.email_address,
+      password: "password123"
+    }
 
-      delete session_path
+    assert_redirected_to root_path
+  end
 
-      expect(response).to redirect_to(root_path)
-    end
+  test "POST /session shows error with invalid credentials" do
+    post session_path, params: {
+      email_address: @user.email_address,
+      password: "wrong"
+    }
+
+    assert_response :unprocessable_entity
+  end
+
+  test "DELETE /session signs out user" do
+    sign_in_as @user
+    delete session_path
+    assert_redirected_to root_path
   end
 end
 ```
@@ -265,11 +254,11 @@ end
 ### Test Helper
 
 ```ruby
-# spec/support/authentication_helpers.rb
+# test/test_helper.rb
 module AuthenticationHelpers
   def sign_in(user)
     session = user.sessions.create!
-    cookies[:session_token] = session.token
+    cookies.signed[:session_token] = session.token
   end
 
   def sign_out
@@ -277,35 +266,25 @@ module AuthenticationHelpers
   end
 end
 
-RSpec.configure do |config|
-  config.include AuthenticationHelpers, type: :request
-  config.include AuthenticationHelpers, type: :system
+class ActionDispatch::IntegrationTest
+  include AuthenticationHelpers
 end
 ```
 
-### Protected Route Specs
+### Protected Route Tests
 
 ```ruby
-# spec/requests/posts_spec.rb
-RSpec.describe "Posts", type: :request do
-  let(:user) { create(:user) }
+# test/controllers/posts_controller_test.rb
+class PostsControllerTest < ActionDispatch::IntegrationTest
+  test "GET /posts redirects when unauthenticated" do
+    get posts_path
+    assert_redirected_to new_session_path
+  end
 
-  describe "GET /posts" do
-    context "when not authenticated" do
-      it "redirects to login" do
-        get posts_path
-        expect(response).to redirect_to(new_session_path)
-      end
-    end
-
-    context "when authenticated" do
-      before { sign_in(user) }
-
-      it "shows posts" do
-        get posts_path
-        expect(response).to have_http_status(:ok)
-      end
-    end
+  test "GET /posts succeeds when authenticated" do
+    sign_in users(:one)
+    get posts_path
+    assert_response :ok
   end
 end
 ```

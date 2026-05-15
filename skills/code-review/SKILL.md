@@ -5,7 +5,7 @@ description: >-
   code. Use when the user wants a code review, quality analysis, architecture
   audit, or when user mentions review, audit, code quality, anti-patterns,
   or SOLID principles. WHEN NOT: Actually implementing fixes (use specialist
-  agents), writing new tests (use rspec-agent), or generating new features.
+  agents), writing new tests (use testing-patterns), or generating new features.
 context: fork
 agent: general-purpose
 model: github-copilot/sonnet

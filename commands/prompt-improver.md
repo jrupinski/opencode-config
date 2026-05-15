@@ -186,6 +186,6 @@ Constraints:
 - Follow existing index page patterns
 - Add request specs for search behavior
 
-Verify: bundle exec rspec spec/requests/entities_spec.rb
+Verify: bin/rails test test/controllers/entities_controller_test.rb
 Reference: @app/controllers/entities_controller.rb @app/views/entities/index.html.erb
 ```

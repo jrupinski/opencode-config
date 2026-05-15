@@ -168,11 +168,11 @@ You **MUST** consider the user input before proceeding (if not empty).
 
    **Per-task verification** (parent runs after each subagent completes):
    - Run `bundle exec rubocop -a` on files the subagent created or modified
-   - If the task involved tests, run `bundle exec rspec {test_file}` to verify they pass
+   - If the task involved tests, run `bin/rails test {test_file}` to verify they pass
 
    **Per-phase verification** (parent runs after all tasks in a phase complete):
-   - Run `bundle exec rspec` to catch regressions across the full suite
-   - If system tests exist for the phase, also run `bundle exec rspec spec/system/`
+   - Run `bin/rails test` to catch regressions across the full suite
+   - If system tests exist for the phase, also run `bin/rails test:system`
 
    **Error handling for subagents**:
    - If a subagent fails or produces code that doesn't pass verification: retry **once** with the error output included in the subagent prompt as additional context
@@ -183,7 +183,7 @@ You **MUST** consider the user input before proceeding (if not empty).
    - **Setup (Phase 1, parent-executed)**: Initialize config initializers, routes, dependencies — execute these directly without subagents
    - **Foundational (Phase 2, subagent-executed)**: Run migrations, create models, write model tests — each task gets a fresh subagent
    - **User Stories (Phase 3+, subagent-executed)**: Implement services, controllers, views per user story — each task gets a fresh subagent with only that story's spec section
-   - **Polish (Final phase, parent-executed)**: `bundle exec rubocop -a`, `bin/brakeman --no-pager`, `bundle exec rspec` — execute directly, no subagents needed
+   - **Polish (Final phase, parent-executed)**: `bundle exec rubocop -a`, `bin/brakeman --no-pager`, `bin/rails test` — execute directly, no subagents needed
 
 8. Progress tracking and error handling (parent orchestrator responsibilities):
    - Report progress after each completed task (whether parent-executed or subagent-executed)

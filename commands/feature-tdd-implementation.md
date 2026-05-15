@@ -17,28 +17,28 @@ See `references/testing-patterns.md` for code examples, common patterns, and ant
 
 | Test Type | Use For | Location |
 |-----------|---------|----------|
-| Model spec | Validations, scopes, instance methods | `spec/models/` |
-| Request spec | API endpoints, HTTP responses | `spec/requests/` |
-| System spec | Full user flows with JavaScript | `spec/system/` |
-| Service spec | Business logic, complex operations | `spec/services/` |
-| Job spec | Background job behavior | `spec/jobs/` |
+| Model test | Validations, scopes, instance methods | `test/models/` |
+| Integration test | API endpoints, HTTP responses | `test/controllers/` |
+| System test | Full user flows with JavaScript | `test/system/` |
+| Service test | Business logic, complex operations | `test/services/` |
+| Job test | Background job behavior | `test/jobs/` |
 
 ## Workflow Steps
 
-1. **Choose Test Type** -- Pick the appropriate spec type from the table above based on what you are testing.
-2. **Write Failing Spec (RED)** -- Write a spec that describes the desired behavior. Follow the structure template in the references file.
-3. **Verify Failure** -- Run `bundle exec rspec path/to/spec.rb --format documentation`. The spec must fail with a clear message. If it passes immediately, either the behavior already exists or the spec is wrong.
-4. **Implement Minimal Code (GREEN)** -- Write the minimum code to make the spec pass. No optimization, no extra edge-case handling, no refactoring yet.
-5. **Verify Pass** -- Run the spec again. It must pass. If it fails, read the error, fix the implementation (not the spec unless it was wrong), and re-run.
-6. **Refactor** -- Improve the code one change at a time: extract methods, improve naming, remove duplication, simplify logic. Run specs after each change. Undo if specs fail.
-7. **Final Verification** -- Run all related specs. All must pass. If any fail, undo recent changes and try a different approach.
+1. **Choose Test Type** -- Pick the appropriate test type from the table above based on what you are testing.
+2. **Write Failing Test (RED)** -- Write a test that describes the desired behavior. Follow the structure template in the references file.
+3. **Verify Failure** -- Run `bin/rails test path/to/test.rb`. The test must fail with a clear message. If it passes immediately, either the behavior already exists or the test is wrong.
+4. **Implement Minimal Code (GREEN)** -- Write the minimum code to make the test pass. No optimization, no extra edge-case handling, no refactoring yet.
+5. **Verify Pass** -- Run the test again. It must pass. If it fails, read the error, fix the implementation (not the test unless it was wrong), and re-run.
+6. **Refactor** -- Improve the code one change at a time: extract methods, improve naming, remove duplication, simplify logic. Run tests after each change. Undo if tests fail.
+7. **Final Verification** -- Run all related tests. All must pass. If any fail, undo recent changes and try a different approach.
 
-## Good Spec Characteristics
+## Good Test Characteristics
 
-- **One behavior per example**: each `it` block tests one thing
+- **One behavior per test**: each `test` block tests one thing
 - **Clear description**: reads like a sentence with `describe`/`context`
 - **Minimal setup**: only create data needed for the specific test
-- **Fast execution**: prefer `build` over `create`, mock external services
+- **Fast execution**: prefer fixtures and minimal setup, mock external services
 - **Independent**: tests do not depend on order or shared state
 
 ## Refactoring Targets
@@ -51,6 +51,6 @@ See `references/testing-patterns.md` for code examples, common patterns, and ant
 ## Refactoring Rules
 
 1. Make ONE change at a time
-2. Run specs after EACH change
-3. If specs fail, undo and try a different approach
+2. Run tests after EACH change
+3. If tests fail, undo and try a different approach
 4. Stop when code is clean -- do not over-engineer

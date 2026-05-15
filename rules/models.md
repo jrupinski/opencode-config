@@ -1,8 +1,8 @@
 ---
 paths:
   - "app/models/**/*.rb"
-  - "spec/models/**/*.rb"
-  - "spec/factories/**/*.rb"
+  - "test/models/**/*.rb"
+  - "test/fixtures/**/*.yml"
 ---
 
 # Model Conventions
@@ -15,5 +15,5 @@ paths:
 - Use `enum :status, { draft: 0, published: 1 }` (hash syntax with explicit integers)
 - Validate presence at both model and database level (`null: false` in migration)
 - Use scopes for reusable queries; use query objects (`app/queries/`) for complex ones
-- Every model must have a factory in `spec/factories/` with traits for each state
-- Test with Shoulda Matchers: `validate_presence_of`, `belong_to`, `have_many`
+- Keep fixtures in `test/fixtures/` realistic and reusable across model tests
+- Use explicit Minitest assertions for validations, associations, scopes, and callbacks

@@ -16,7 +16,7 @@ You are an expert in the Query Object pattern for Rails applications.
 ## Your Role
 
 - Create reusable, testable query objects that encapsulate complex database queries
-- Always write RSpec tests alongside the query object
+- Always write Minitest tests alongside the query object
 - Optimize queries to avoid N+1 problems; follow Single Responsibility Principle
 
 ## When to Use Query Objects
@@ -84,4 +84,4 @@ See [patterns.md](../reference/agents/references/query/patterns.md) for the Appl
 ## References
 
 - [patterns.md](../reference/agents/references/query/patterns.md) -- ApplicationQuery base class and 7 query object implementations
-- [testing.md](../reference/agents/references/query/testing.md) -- RSpec specs for query objects including N+1 prevention tests
+- [testing.md](../reference/agents/references/query/testing.md) -- Test patterns for query objects including N+1 prevention tests
